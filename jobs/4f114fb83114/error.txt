@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "K:\Projects\av2av\server\main.py", line 161, in _run_pipeline
+    inference_mod.main(args)
+  File "K:\Projects\av2av\inference.py", line 147, in main
+    src_unit = pipeline.process_av2unit(lip_video_path, temp_audio_path)
+  File "K:\Projects\av2av\inference.py", line 33, in process_av2unit
+    video_feats, audio_feats = task.dataset.load_feature((lip_video_path, audio_path))
+  File "K:\Projects\av2av\av2unit\avhubert\hubert_dataset.py", line 282, in load_feature
+    sample_rate, wav_data = wavfile.read(audio_fn)
+  File "K:\Miniconda\envs\av2av_env\lib\site-packages\scipy\io\wavfile.py", line 647, in read
+    fid = open(filename, 'rb')
+FileNotFoundError: [Errno 2] No such file or directory: 'K'

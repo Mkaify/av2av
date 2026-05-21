@@ -1,0 +1,44 @@
+# Python artifacts
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.conda/
+.ipynb_checkpoints/
+
+# Models and Checkpoints (Too large for GitHub)
+*.pt
+*.pth
+*.ckpt
+models/
+
+# Video Files (Inputs and Outputs)
+*.mp4
+*.avi
+*.mov
+invideo/
+outvideo/
+results/
+ffmpeg-8.0.1-essentials_build/
+fairseq/
+web/node_modules/
+
+# Temporary Processing Files
+*.pkl
+*.wav
+*.exe
+temp/
+
+# IDE Settings
+.vscode/
+.idea/
+
+# System Files
+Thumbs.db
+Desktop.ini
+
+# Logs
+*.log
