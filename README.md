@@ -34,7 +34,7 @@ Before executing the pipeline, ensure you have configured:
 
 ### 1. Clone the Application Workspace
 ```bash
-git clone [https://github.com/yourusername/VoCloneTranslate.git](https://github.com/yourusername/VoCloneTranslate.git)
+git clone https://github.com/mkaify/VoCloneTranslate.git
 cd VoCloneTranslate
 ```
 ### 2. Create the Isolated Target Environment
@@ -58,7 +58,7 @@ pip install torch==2.1.2 torchvision==0.16.2 torchaudio==2.1.2 --index-url [http
 ### 4. Install Pinned Core Dependencies
 
 ```bash
-pip install -r req.txt "numpy==1.23.5" "hydra-core==1.0.7" "omegaconf==2.0.6" "librosa>=0.9" cython regex sacrebleu scikit-learn tqdm packaging cffi face-alignment webrtcvad-wheels tensorboardX
+pip install -r requirements.txt "numpy==1.23.5" "hydra-core==1.0.7" "omegaconf==2.0.6" "librosa>=0.9" cython regex sacrebleu scikit-learn tqdm packaging cffi face-alignment webrtcvad-wheels tensorboardX
 ```
 
 **Manual Overrides for Cross-Library Incompatibilities:** If your environment throws a `numpy.core.multiarray failed to import` error during runtime, force an isolated reinstall of your media processing bridges:
