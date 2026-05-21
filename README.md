@@ -1,7 +1,7 @@
 
-# VoCloneTranslate: Advanced CPU-Optimized AV2AV Pipeline
+# av2av-CPU-Inference: Advanced CPU-Optimized AV2AV Pipeline
 
-**VoCloneTranslate** is an engineered, system-level automation wrapper built to run high-fidelity Audio-Visual to Audio-Visual (AV2AV) speech translation on constrained consumer hardware. It extends the foundational research of the CVPR 2024 Highlight paper: [AV2AV: Direct Audio-Visual Speech to Audio-Visual Speech Translation with Unified Audio-Visual Speech Representation](https://github.com/choijeongsoo/av2av) by Choi et al. (KAIST).
+**av2av-CPU-Inference** is an engineered, system-level automation wrapper built to run high-fidelity Audio-Visual to Audio-Visual (AV2AV) speech translation on constrained consumer hardware. It extends the foundational research of the CVPR 2024 Highlight paper: [AV2AV: Direct Audio-Visual Speech to Audio-Visual Speech Translation with Unified Audio-Visual Speech Representation](https://github.com/choijeongsoo/av2av) by Choi et al. (KAIST).
 
 While the original repository mandates a Linux server backend requiring 40GB+ of GPU VRAM, this project introduces a resource-aware architecture optimized entirely for **CPU-only inference** on standard Windows machines with limited RAM.
 
@@ -34,13 +34,13 @@ Before executing the pipeline, ensure you have configured:
 
 ### 1. Clone the Application Workspace
 ```bash
-git clone https://github.com/mkaify/VoCloneTranslate.git
-cd VoCloneTranslate
+git clone https://github.com/Mkaify/av2av.git
+cd av2av
 ```
+
 ### 2. Create the Isolated Target Environment
 
 We utilize Python 3.9 to maintain strict backwards-compatibility with legacy deep learning dependencies.
-
 
 ```bash
 conda create -n av2av_env python=3.9 -y
@@ -62,11 +62,14 @@ pip install -r requirements.txt "numpy==1.23.5" "hydra-core==1.0.7" "omegaconf==
 ```
 
 **Manual Overrides for Cross-Library Incompatibilities:** If your environment throws a `numpy.core.multiarray failed to import` error during runtime, force an isolated reinstall of your media processing bridges:
+
+
 ```bash
 pip install "numpy==1.23.5" "opencv-python==4.6.0.66" --force-reinstall --no-cache-dir
 ```
 
 ### 5. Install the Fairseq Pipeline Framework
+
 ```bash
 pip install --ignore-installed fairseq
 ```
@@ -85,6 +88,8 @@ The entire multi-stage framework has been simplified into an environment-aware w
 ### Step 2: Fire the Automation Pipeline
 
 Execute the automated sequence wrapper script from your terminal:
+
+
 ```bash
 python automate.py
 ```
@@ -144,7 +149,7 @@ class MultilingualDenoisingConfig(FairseqDataclass):
 ## 📁 Project Structure
 
 ```
-VoCloneTranslate/
+av2av-CPU-Inference/
 ├── invideo/             # Input video storage (e.g., tiny.mp4)
 ├── results/             # Final audio-enhanced output assets
 ├── temp_chunks/         # Dynamically managed 5s segments and face .pkl caches
@@ -156,6 +161,7 @@ VoCloneTranslate/
 ├── inference.py         # Modified inference entry script
 ├── preprocess.py        # Lip tracking coordinate script
 └── README.md
+
 ```
 
 ## 👥 Contributors & Acknowledgements
